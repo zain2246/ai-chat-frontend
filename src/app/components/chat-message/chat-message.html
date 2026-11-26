@@ -1,0 +1,16 @@
+<div class="message-wrapper" [class.user-message]="message().sender === 'user'" [class.ai-message]="message().sender === 'ai' ">
+    <div class="message-content">
+        <span class="sender">
+            {{message().sender === 'user'? 'you' : 'AI Assistant'}}
+        </span>
+
+        <!-- <p>{{message().content}}</p> -->
+         <div class="message-text"
+            [innerHTML]="message().content | markdown"
+         >
+
+         </div>
+        
+    </div>
+
+</div>

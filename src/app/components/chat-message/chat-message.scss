@@ -1,0 +1,65 @@
+
+.message-wrapper {
+  display: flex;
+  margin-bottom: 20px;
+
+  &.user-message {
+    justify-content: flex-end;
+
+    .message-content {
+      background: #2563eb;
+      color: #ffffff;
+    }
+  }
+
+  &.ai-message {
+    justify-content: flex-start;
+
+    .message-content {
+      background: #f1f3f5;
+      color: #212529;
+    }
+  }
+}
+
+.message-content {
+  max-width: 75%;
+  min-width: 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+
+  .sender {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+ .message-text {
+    width: 100%;
+  }
+
+
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .message-content {
+    max-width: 85%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .message-wrapper {
+    margin-bottom: 14px;
+  }
+
+  .message-content {
+    max-width: 92%;
+    padding: 11px 13px;
+    border-radius: 10px;
+  }
+}
