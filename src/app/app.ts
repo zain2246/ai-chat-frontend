@@ -3,17 +3,18 @@ import { RouterOutlet } from '@angular/router';
 import { chatMessage, ChatMessage } from './components/chat-message/chat-message';
 import { ChatInput } from './components/chat-input/chat-input';
 import { Socket, io } from 'socket.io-client';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ChatMessage, ChatInput],
+  imports: [ChatMessage, ChatInput],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App implements OnInit {
 
   ngOnInit(): void {
-    this.socket = io('http://localhost:3000');
+    this.socket = io(environment.socketUrl);
 
     this.socket.on('connect',()=>{
       console.log('connected to backend: ', this.socket.id)
