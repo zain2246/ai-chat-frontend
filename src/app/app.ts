@@ -1,9 +1,15 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { chatMessage, ChatMessage } from './components/chat-message/chat-message';
 import { ChatInput } from './components/chat-input/chat-input';
 import { Socket, io } from 'socket.io-client';
 import { environment } from '../environments/environment';
+import { HttpClient } from '@angular/common/http';
+
+interface ChatHistoryResponse {
+  success: boolean;
+  messages: chatMessage[];
+}
 
 @Component({
   selector: 'app-root',
@@ -13,7 +19,19 @@ import { environment } from '../environments/environment';
 })
 export class App implements OnInit {
 
+  
+  protected readonly title = signal('ai-chat-frontend');
+
+  messages = signal<chatMessage[]>([]);
+
+  isLoading = signal(false);
+
+  socket!:Socket;
+
+  private http = inject(HttpClient);
+
   ngOnInit(): void {
+    this.fetchChatHistory();
     this.socket = io(environment.socketUrl);
 
     this.socket.on('connect',()=>{
@@ -67,14 +85,6 @@ export class App implements OnInit {
 
   }
 
-  protected readonly title = signal('ai-chat-frontend');
-
-  messages = signal<chatMessage[]>([]);
-
-  isLoading = signal(false);
-
-  socket!:Socket;
-
   onSendMessage(message: string): void {
 
       // Allow only one active request at a time
@@ -102,7 +112,27 @@ export class App implements OnInit {
   }
 
   clearChat(): void {
-    this.messages.set([]);
+    this.http.delete(`${environment.apiUrl}/api/chat`).subscribe({
+      next: () => {
+        this.messages.set([]);
+      },
+      error: (error) => {
+        console.log('Failed to clear chat history:',error)
+      }
+    })
+
+  }
+
+  fetchChatHistory(): void {
+    this.http.get<ChatHistoryResponse>(`${environment.apiUrl}/api/chat`).subscribe({
+      next: (response)=>{
+          this.messages.set(response.messages);
+      },
+      error:(error)=>{
+        console.error('Failed to fetch chat history', error);
+
+      }
+    })
   }
 
 
